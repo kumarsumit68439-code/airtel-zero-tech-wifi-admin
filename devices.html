@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connected Devices | Airtel Zero Tech</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    body { background: #0f0f12; }
+    .sidebar { background: #16161a; }
+    .card { background: #1e1e24; border: 1px solid #2a2a32; }
+    .bg-airtel { background-color: #e4002b; }
+    .nav-active { background: rgba(228,0,43,0.15); border-left: 3px solid #e4002b; }
+  </style>
+</head>
+<body class="text-gray-100 min-h-screen flex">
+  <aside class="sidebar w-64 min-h-screen fixed left-0 top-0 hidden md:flex flex-col border-r border-gray-800">
+    <div class="p-5 border-b border-gray-800">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-airtel flex items-center justify-center"><i class="fas fa-wifi text-white"></i></div>
+        <div><div class="font-bold text-sm">Airtel Zero Tech</div><div class="text-xs text-gray-500">CPE Admin</div></div>
+      </div>
+    </div>
+    <nav class="flex-1 p-3 space-y-1 text-sm">
+      <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60"><i class="fas fa-th-large w-5"></i> Dashboard</a>
+      <a href="wifi.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60"><i class="fas fa-wifi w-5"></i> Wi-Fi Settings</a>
+      <a href="devices.html" class="nav-active flex items-center gap-3 px-3 py-2.5 rounded-lg text-white"><i class="fas fa-laptop w-5"></i> Connected Devices</a>
+      <a href="internet.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60"><i class="fas fa-globe w-5"></i> Internet Status</a>
+      <a href="security.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60"><i class="fas fa-shield-alt w-5"></i> Security</a>
+      <a href="certificate.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60"><i class="fas fa-certificate w-5"></i> Certificates</a>
+      <a href="system.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60"><i class="fas fa-cog w-5"></i> System</a>
+    </nav>
+    <div class="p-4 border-t border-gray-800"><button onclick="logout()" class="w-full flex items-center gap-2 text-sm text-gray-400 hover:text-red-400"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
+  </aside>
+
+  <main class="flex-1 md:ml-64">
+    <header class="sticky top-0 z-10 bg-[#0f0f12]/95 backdrop-blur border-b border-gray-800 px-4 md:px-8 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <button class="md:hidden text-gray-400" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')"><i class="fas fa-bars text-xl"></i></button>
+        <h1 class="text-lg font-semibold">Connected Devices</h1>
+      </div>
+      <div class="text-sm text-gray-500">7 devices online</div>
+    </header>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-[#16161a] border-b border-gray-800 p-3 space-y-1 text-sm">
+      <a href="dashboard.html" class="block px-3 py-2 rounded text-gray-400">Dashboard</a>
+      <a href="wifi.html" class="block px-3 py-2 rounded text-gray-400">Wi-Fi</a>
+      <a href="devices.html" class="block px-3 py-2 rounded bg-red-900/20 text-white">Devices</a>
+      <a href="internet.html" class="block px-3 py-2 rounded text-gray-400">Internet</a>
+      <a href="security.html" class="block px-3 py-2 rounded text-gray-400">Security</a>
+      <a href="certificate.html" class="block px-3 py-2 rounded text-gray-400">Certificates</a>
+      <a href="system.html" class="block px-3 py-2 rounded text-gray-400">System</a>
+    </div>
+
+    <div class="p-4 md:p-8">
+      <div class="card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-[#16161a] text-xs text-gray-500 uppercase">
+              <tr>
+                <th class="px-5 py-3 text-left">Device</th>
+                <th class="px-5 py-3 text-left">IP Address</th>
+                <th class="px-5 py-3 text-left">MAC</th>
+                <th class="px-5 py-3 text-left">Band</th>
+                <th class="px-5 py-3 text-left">Status</th>
+                <th class="px-5 py-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="deviceTable" class="divide-y divide-gray-800">
+              <!-- filled by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    if (localStorage.getItem('airtel_auth') !== 'true') window.location.href = 'index.html';
+
+    const devices = [
+      { name: "Sumit's Phone", type: "phone", ip: "192.168.1.12", mac: "A4:C3:F0:12:AB:34", band: "5 GHz", online: true },
+      { name: "MacBook Pro", type: "laptop", ip: "192.168.1.15", mac: "88:E9:FE:9A:2B:11", band: "5 GHz", online: true },
+      { name: "Smart TV", type: "tv", ip: "192.168.1.20", mac: "00:1A:2B:3C:4D:5E", band: "5 GHz", online: true },
+      { name: "iPad Air", type: "tablet", ip: "192.168.1.22", mac: "B8:27:EB:12:34:56", band: "2.4 GHz", online: true },
+      { name: "Amazon Echo", type: "iot", ip: "192.168.1.30", mac: "FC:A1:83:AA:BB:CC", band: "2.4 GHz", online: true },
+      { name: "Brother Printer", type: "printer", ip: "192.168.1.35", mac: "00:80:77:12:34:56", band: "2.4 GHz", online: true },
+      { name: "Guest Phone", type: "phone", ip: "192.168.1.45", mac: "12:34:56:78:9A:BC", band: "2.4 GHz", online: true }
+    ];
+
+    const icons = { phone: "fa-mobile-alt", laptop: "fa-laptop", tv: "fa-tv", tablet: "fa-tablet-alt", iot: "fa-home", printer: "fa-print" };
+
+    function render() {
+      const tbody = document.getElementById('deviceTable');
+      tbody.innerHTML = devices.map((d, i) => `
+        <tr class="hover:bg-gray-800/40">
+          <td class="px-5 py-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-gray-800 flex items-center justify-center"><i class="fas ${icons[d.type] || 'fa-desktop'} text-gray-400"></i></div>
+              <span class="font-medium">${d.name}</span>
+            </div>
+          </td>
+          <td class="px-5 py-4 font-mono text-xs">${d.ip}</td>
+          <td class="px-5 py-4 font-mono text-xs text-gray-400">${d.mac}</td>
+          <td class="px-5 py-4"><span class="text-xs px-2 py-0.5 rounded bg-gray-800">${d.band}</span></td>
+          <td class="px-5 py-4"><span class="text-xs text-green-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-green-400"></span> Online</span></td>
+          <td class="px-5 py-4 text-right">
+            <button onclick="blockDevice(${i})" class="text-xs text-red-400 hover:text-red-300">Block</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function blockDevice(i) {
+      if (confirm(`Block ${devices[i].name}?`)) {
+        devices.splice(i, 1);
+        render();
+        alert('Device blocked (simulation).');
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('airtel_auth');
+      window.location.href = 'index.html';
+    }
+
+    render();
+  </script>
+</body>
+</html>

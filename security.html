@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security | Airtel Zero Tech</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    body { background: #0f0f12; }
+    .sidebar { background: #16161a; }
+    .card { background: #1e1e24; border: 1px solid #2a2a32; }
+    .bg-airtel { background-color: #e4002b; }
+    .nav-active { background: rgba(228,0,43,0.15); border-left: 3px solid #e4002b; }
+  </style>
+</head>
+<body class="text-gray-100 min-h-screen flex">
+  <aside class="sidebar w-64 min-h-screen fixed left-0 top-0 hidden md:flex flex-col border-r border-gray-800">
+    <div class="p-5 border-b border-gray-800">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-airtel flex items-center justify-center"><i class="fas fa-wifi text-white"></i></div>
+        <div><div class="font-bold text-sm">Airtel Zero Tech</div><div class="text-xs text-gray-500">CPE Admin</div></div>
+      </div>
+    </div>
+    <nav class="flex-1 p-3 space-y-1 text-sm">
+      <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60"><i class="fas fa-th-large w-5"></i> Dashboard</a>
+      <a href="wifi.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60"><i class="fas fa-wifi w-5"></i> Wi-Fi Settings</a>
+      <a href="devices.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60"><i class="fas fa-laptop w-5"></i> Connected Devices</a>
+      <a href="internet.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60"><i class="fas fa-globe w-5"></i> Internet Status</a>
+      <a href="security.html" class="nav-active flex items-center gap-3 px-3 py-2.5 rounded-lg text-white"><i class="fas fa-shield-alt w-5"></i> Security</a>
+      <a href="certificate.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60"><i class="fas fa-certificate w-5"></i> Certificates</a>
+      <a href="system.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60"><i class="fas fa-cog w-5"></i> System</a>
+    </nav>
+    <div class="p-4 border-t border-gray-800"><button onclick="logout()" class="w-full flex items-center gap-2 text-sm text-gray-400 hover:text-red-400"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
+  </aside>
+
+  <main class="flex-1 md:ml-64">
+    <header class="sticky top-0 z-10 bg-[#0f0f12]/95 backdrop-blur border-b border-gray-800 px-4 md:px-8 py-4">
+      <h1 class="text-lg font-semibold">Security & Parental Controls</h1>
+    </header>
+
+    <div class="p-4 md:p-8 space-y-6 max-w-3xl">
+      <div class="card rounded-2xl p-6 space-y-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="font-medium">Firewall</div>
+            <div class="text-xs text-gray-500">Protect against external threats</div>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" class="sr-only peer" checked>
+            <div class="w-11 h-6 bg-gray-700 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
+          </label>
+        </div>
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="font-medium">WPA3 Encryption</div>
+            <div class="text-xs text-gray-500">Strongest Wi-Fi security</div>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" class="sr-only peer" checked>
+            <div class="w-11 h-6 bg-gray-700 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
+          </label>
+        </div>
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="font-medium">Parental Controls</div>
+            <div class="text-xs text-gray-500">Time limits & content filter</div>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" class="sr-only peer">
+            <div class="w-11 h-6 bg-gray-700 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
+          </label>
+        </div>
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="font-medium">MAC Filtering</div>
+            <div class="text-xs text-gray-500">Allow only known devices</div>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" class="sr-only peer">
+            <div class="w-11 h-6 bg-gray-700 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
+          </label>
+        </div>
+      </div>
+
+      <div class="card rounded-2xl p-6">
+        <h3 class="font-semibold mb-3">Admin Password</h3>
+        <p class="text-sm text-gray-400 mb-4">Change the password used to access this panel.</p>
+        <button onclick="alert('In real device this would open password change form.')" class="bg-gray-800 hover:bg-gray-700 px-5 py-2.5 rounded-xl text-sm">Change Admin Password</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    if (localStorage.getItem('airtel_auth') !== 'true') window.location.href = 'index.html';
+    function logout() { localStorage.removeItem('airtel_auth'); window.location.href = 'index.html'; }
+  </script>
+</body>
+</html>
