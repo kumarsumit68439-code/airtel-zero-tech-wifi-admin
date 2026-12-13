@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certificate Viewer | Airtel Zero Tech</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    body { background: #0f0f12; }
+    .sidebar { background: #16161a; }
+    .card { background: #1e1e24; border: 1px solid #2a2a32; }
+    .bg-airtel { background-color: #e4002b; }
+    .nav-active { background: rgba(228,0,43,0.15); border-left: 3px solid #e4002b; }
+    .cert-panel { background: #2a2a32; }
+  </style>
+</head>
+<body class="text-gray-100 min-h-screen flex">
+  <aside class="sidebar w-64 min-h-screen fixed left-0 top-0 hidden md:flex flex-col border-r border-gray-800">
+    <div class="p-5 border-b border-gray-800">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-airtel flex items-center justify-center"><i class="fas fa-wifi text-white"></i></div>
+        <div><div class="font-bold text-sm">Airtel Zero Tech</div><div class="text-xs text-gray-500">CPE Admin</div></div>
+      </div>
+    </div>
+    <nav class="flex-1 p-3 space-y-1 text-sm">
+      <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60"><i class="fas fa-th-large w-5"></i> Dashboard</a>
+      <a href="wifi.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60"><i class="fas fa-wifi w-5"></i> Wi-Fi Settings</a>
+      <a href="devices.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60"><i class="fas fa-laptop w-5"></i> Connected Devices</a>
+      <a href="internet.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60"><i class="fas fa-globe w-5"></i> Internet Status</a>
+      <a href="security.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60"><i class="fas fa-shield-alt w-5"></i> Security</a>
+      <a href="certificate.html" class="nav-active flex items-center gap-3 px-3 py-2.5 rounded-lg text-white"><i class="fas fa-certificate w-5"></i> Certificates</a>
+      <a href="system.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60"><i class="fas fa-cog w-5"></i> System</a>
+    </nav>
+    <div class="p-4 border-t border-gray-800"><button onclick="logout()" class="w-full flex items-center gap-2 text-sm text-gray-400 hover:text-red-400"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
+  </aside>
+
+  <main class="flex-1 md:ml-64">
+    <header class="sticky top-0 z-10 bg-[#0f0f12]/95 backdrop-blur border-b border-gray-800 px-4 md:px-8 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <button class="md:hidden text-gray-400" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')"><i class="fas fa-bars text-xl"></i></button>
+        <h1 class="text-lg font-semibold">Certificate Viewer</h1>
+      </div>
+      <div class="text-sm text-gray-500">Airtel-CPE-0001</div>
+    </header>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-[#16161a] border-b border-gray-800 p-3 space-y-1 text-sm">
+      <a href="dashboard.html" class="block px-3 py-2 rounded text-gray-400">Dashboard</a>
+      <a href="wifi.html" class="block px-3 py-2 rounded text-gray-400">Wi-Fi Settings</a>
+      <a href="devices.html" class="block px-3 py-2 rounded text-gray-400">Connected Devices</a>
+      <a href="internet.html" class="block px-3 py-2 rounded text-gray-400">Internet</a>
+      <a href="security.html" class="block px-3 py-2 rounded text-gray-400">Security</a>
+      <a href="certificate.html" class="block px-3 py-2 rounded bg-red-900/20 text-white">Certificates</a>
+      <a href="system.html" class="block px-3 py-2 rounded text-gray-400">System</a>
+    </div>
+
+    <div class="p-4 md:p-8 flex justify-center">
+      <!-- Exact style Certificate Viewer panel matching the screenshot -->
+      <div class="cert-panel rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-gray-700 flex items-center justify-between">
+          <h2 class="text-lg font-semibold">Certificate viewer</h2>
+          <button class="text-gray-400"><i class="fas fa-ellipsis-v"></i></button>
+        </div>
+
+        <div class="p-5 space-y-5 text-sm">
+          <!-- Device selector -->
+          <div class="flex items-center justify-between">
+            <span class="font-medium">Airtel-CPE-0001</span>
+            <i class="fas fa-chevron-down text-gray-500 text-xs"></i>
+          </div>
+
+          <!-- ISSUED TO -->
+          <div>
+            <div class="text-xs text-gray-500 uppercase tracking-wider mb-2">ISSUED TO</div>
+            <div class="space-y-3">
+              <div>
+                <div class="text-xs text-gray-500">Common Name (CN)</div>
+                <div class="font-medium">Airtel-CPE-0001</div>
+              </div>
+              <div>
+                <div class="text-xs text-gray-500">Organization (O)</div>
+                <div class="font-medium">Bharti Airtel</div>
+              </div>
+              <div>
+                <div class="text-xs text-gray-500">Organizational Unit (OU)</div>
+                <div class="font-medium">Airtel-CPE</div>
+              </div>
+              <div>
+                <div class="text-xs text-gray-500">Serial Number</div>
+                <div class="font-mono text-xs leading-relaxed break-all">41:00:00:02:18:D7:E5:B4:CE:B0:32:E3:B3:00:02:00:00:02:18</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ISSUED BY -->
+          <div>
+            <div class="text-xs text-gray-500 uppercase tracking-wider mb-2">ISSUED BY</div>
+            <div>
+              <div class="text-xs text-gray-500">Common Name (CN)</div>
+              <div class="font-medium text-sm">UCCLOCAL-CPUNLYNCOTZT01-CA-1</div>
+            </div>
+          </div>
+
+          <!-- VALIDITY -->
+          <div>
+            <div class="text-xs text-gray-500 uppercase tracking-wider mb-2">VALIDITY PERIOD</div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <div class="text-xs text-gray-500">Issued On</div>
+                <div class="font-medium">Apr 17, 2024</div>
+              </div>
+              <div>
+                <div class="text-xs text-gray-500">Expires On</div>
+                <div class="font-medium">Apr 15, 2034</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FINGERPRINTS -->
+          <div>
+            <div class="text-xs text-gray-500 uppercase tracking-wider mb-2">SHA-256 FINGERPRINTS</div>
+            <div class="space-y-3">
+              <div>
+                <div class="text-xs text-gray-500 mb-1">Certificate</div>
+                <div class="font-mono text-xs leading-relaxed break-all text-gray-300">
+                  00 F6 A8 4E 4D 23 5D DE 56 EE B2 E8<br>
+                  E5 E2 3B 56 90 DF 08 6B BB 7B 9D 50 31<br>
+                  23 FA F9 BA 60 2A A7
+                </div>
+              </div>
+              <div>
+                <div class="text-xs text-gray-500 mb-1">Public Key</div>
+                <div class="font-mono text-xs leading-relaxed break-all text-gray-300">
+                  4E E9 8E 95 2B 0C 49 59 FA 94 71 D4 06<br>
+                  9D D7 B2 31 80 D0 B8 40 59 5E 25 73 70<br>
+                  C8 04 AC 5F 9C 40
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-5 py-3 border-t border-gray-700 text-center text-xs text-gray-600">
+          © Nokia 2021-2025 · Recommended browsers
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    if (localStorage.getItem('airtel_auth') !== 'true') window.location.href = 'index.html';
+    function logout() {
+      localStorage.removeItem('airtel_auth');
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>

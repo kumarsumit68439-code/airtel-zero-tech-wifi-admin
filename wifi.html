@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wi-Fi Settings | Airtel Zero Tech</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    body { background: #0f0f12; }
+    .sidebar { background: #16161a; }
+    .card { background: #1e1e24; border: 1px solid #2a2a32; }
+    .bg-airtel { background-color: #e4002b; }
+    .nav-active { background: rgba(228,0,43,0.15); border-left: 3px solid #e4002b; }
+    .input-focus:focus { outline: none; border-color: #e4002b; box-shadow: 0 0 0 2px rgba(228,0,43,0.25); }
+  </style>
+</head>
+<body class="text-gray-100 min-h-screen flex">
+  <aside class="sidebar w-64 min-h-screen fixed left-0 top-0 hidden md:flex flex-col border-r border-gray-800">
+    <div class="p-5 border-b border-gray-800">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-airtel flex items-center justify-center"><i class="fas fa-wifi text-white"></i></div>
+        <div><div class="font-bold text-sm">Airtel Zero Tech</div><div class="text-xs text-gray-500">CPE Admin</div></div>
+      </div>
+    </div>
+    <nav class="flex-1 p-3 space-y-1 text-sm">
+      <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60"><i class="fas fa-th-large w-5"></i> Dashboard</a>
+      <a href="wifi.html" class="nav-active flex items-center gap-3 px-3 py-2.5 rounded-lg text-white"><i class="fas fa-wifi w-5"></i> Wi-Fi Settings</a>
+      <a href="devices.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60"><i class="fas fa-laptop w-5"></i> Connected Devices</a>
+      <a href="internet.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60"><i class="fas fa-globe w-5"></i> Internet Status</a>
+      <a href="security.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60"><i class="fas fa-shield-alt w-5"></i> Security</a>
+      <a href="certificate.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60"><i class="fas fa-certificate w-5"></i> Certificates</a>
+      <a href="system.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60"><i class="fas fa-cog w-5"></i> System</a>
+    </nav>
+    <div class="p-4 border-t border-gray-800"><button onclick="logout()" class="w-full flex items-center gap-2 text-sm text-gray-400 hover:text-red-400"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
+  </aside>
+
+  <main class="flex-1 md:ml-64">
+    <header class="sticky top-0 z-10 bg-[#0f0f12]/95 backdrop-blur border-b border-gray-800 px-4 md:px-8 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <button class="md:hidden text-gray-400" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')"><i class="fas fa-bars text-xl"></i></button>
+        <h1 class="text-lg font-semibold">Wi-Fi Settings</h1>
+      </div>
+      <div class="text-sm text-gray-500">Airtel-CPE-0001</div>
+    </header>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-[#16161a] border-b border-gray-800 p-3 space-y-1 text-sm">
+      <a href="dashboard.html" class="block px-3 py-2 rounded text-gray-400">Dashboard</a>
+      <a href="wifi.html" class="block px-3 py-2 rounded bg-red-900/20 text-white">Wi-Fi Settings</a>
+      <a href="devices.html" class="block px-3 py-2 rounded text-gray-400">Connected Devices</a>
+      <a href="internet.html" class="block px-3 py-2 rounded text-gray-400">Internet</a>
+      <a href="security.html" class="block px-3 py-2 rounded text-gray-400">Security</a>
+      <a href="certificate.html" class="block px-3 py-2 rounded text-gray-400">Certificates</a>
+      <a href="system.html" class="block px-3 py-2 rounded text-gray-400">System</a>
+    </div>
+
+    <div class="p-4 md:p-8 space-y-6 max-w-3xl">
+      <!-- 2.4 GHz -->
+      <div class="card rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="font-semibold flex items-center gap-2"><i class="fas fa-wifi text-blue-400"></i> 2.4 GHz Band</h2>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="enable24" class="sr-only peer" checked>
+            <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
+          </label>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs text-gray-500 mb-1.5 uppercase tracking-wider">Network Name (SSID)</label>
+            <input type="text" id="ssid24" class="w-full bg-[#121216] border border-gray-700 rounded-xl px-4 py-2.5 text-sm input-focus" value="Airtel_Zero_2.4G">
+          </div>
+          <div>
+            <label class="block text-xs text-gray-500 mb-1.5 uppercase tracking-wider">Password (WPA Key)</label>
+            <input type="text" id="pass24" class="w-full bg-[#121216] border border-gray-700 rounded-xl px-4 py-2.5 text-sm input-focus font-mono" value="Airtel@2024">
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-gray-500 mb-1.5 uppercase tracking-wider">Security</label>
+              <select id="sec24" class="w-full bg-[#121216] border border-gray-700 rounded-xl px-4 py-2.5 text-sm input-focus">
+                <option>WPA2-PSK</option>
+                <option selected>WPA3-Personal</option>
+                <option>WPA2/WPA3 Mixed</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-gray-500 mb-1.5 uppercase tracking-wider">Channel</label>
+              <select id="ch24" class="w-full bg-[#121216] border border-gray-700 rounded-xl px-4 py-2.5 text-sm input-focus">
+                <option>Auto</option>
+                <option selected>6</option>
+                <option>1</option><option>11</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 GHz -->
+      <div class="card rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="font-semibold flex items-center gap-2"><i class="fas fa-broadcast-tower text-indigo-400"></i> 5 GHz Band (Wi-Fi 6)</h2>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="enable5" class="sr-only peer" checked>
+            <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
+          </label>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs text-gray-500 mb-1.5 uppercase tracking-wider">Network Name (SSID)</label>
+            <input type="text" id="ssid5" class="w-full bg-[#121216] border border-gray-700 rounded-xl px-4 py-2.5 text-sm input-focus" value="Airtel_Zero_5G">
+          </div>
+          <div>
+            <label class="block text-xs text-gray-500 mb-1.5 uppercase tracking-wider">Password (WPA Key)</label>
+            <input type="text" id="pass5" class="w-full bg-[#121216] border border-gray-700 rounded-xl px-4 py-2.5 text-sm input-focus font-mono" value="Airtel@2024">
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-gray-500 mb-1.5 uppercase tracking-wider">Security</label>
+              <select id="sec5" class="w-full bg-[#121216] border border-gray-700 rounded-xl px-4 py-2.5 text-sm input-focus">
+                <option>WPA2-PSK</option>
+                <option selected>WPA3-Personal</option>
+                <option>WPA2/WPA3 Mixed</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-gray-500 mb-1.5 uppercase tracking-wider">Channel Width</label>
+              <select id="width5" class="w-full bg-[#121216] border border-gray-700 rounded-xl px-4 py-2.5 text-sm input-focus">
+                <option>20 MHz</option>
+                <option>40 MHz</option>
+                <option selected>80 MHz</option>
+                <option>160 MHz</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guest Network -->
+      <div class="card rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="font-semibold flex items-center gap-2"><i class="fas fa-user-friends text-green-400"></i> Guest Network</h2>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="enableGuest" class="sr-only peer">
+            <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
+          </label>
+        </div>
+        <div class="space-y-4 opacity-60" id="guestFields">
+          <div>
+            <label class="block text-xs text-gray-500 mb-1.5">Guest SSID</label>
+            <input type="text" id="ssidGuest" class="w-full bg-[#121216] border border-gray-700 rounded-xl px-4 py-2.5 text-sm" value="Airtel_Guest" disabled>
+          </div>
+          <div>
+            <label class="block text-xs text-gray-500 mb-1.5">Guest Password</label>
+            <input type="text" id="passGuest" class="w-full bg-[#121216] border border-gray-700 rounded-xl px-4 py-2.5 text-sm font-mono" value="Guest@1234" disabled>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-3">
+        <button onclick="saveWifi()" class="bg-airtel hover:bg-red-700 text-white font-semibold px-6 py-3 rounded-xl transition flex items-center gap-2">
+          <i class="fas fa-save"></i> Apply Changes
+        </button>
+        <button onclick="location.reload()" class="bg-gray-800 hover:bg-gray-700 text-white px-6 py-3 rounded-xl transition">Cancel</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    if (localStorage.getItem('airtel_auth') !== 'true') window.location.href = 'index.html';
+
+    // Load saved
+    const s = JSON.parse(localStorage.getItem('airtel_wifi') || '{}');
+    if (s.ssid24) document.getElementById('ssid24').value = s.ssid24;
+    if (s.pass24) document.getElementById('pass24').value = s.pass24;
+    if (s.ssid5) document.getElementById('ssid5').value = s.ssid5;
+    if (s.pass5) document.getElementById('pass5').value = s.pass5;
+    if (s.ssidGuest) document.getElementById('ssidGuest').value = s.ssidGuest;
+    if (s.passGuest) document.getElementById('passGuest').value = s.passGuest;
+    if (s.enableGuest) {
+      document.getElementById('enableGuest').checked = true;
+      document.getElementById('guestFields').classList.remove('opacity-60');
+      document.getElementById('ssidGuest').disabled = false;
+      document.getElementById('passGuest').disabled = false;
+    }
+
+    document.getElementById('enableGuest').addEventListener('change', function() {
+      const fields = document.getElementById('guestFields');
+      const disabled = !this.checked;
+      fields.classList.toggle('opacity-60', disabled);
+      document.getElementById('ssidGuest').disabled = disabled;
+      document.getElementById('passGuest').disabled = disabled;
+    });
+
+    function saveWifi() {
+      const data = {
+        ssid24: document.getElementById('ssid24').value,
+        pass24: document.getElementById('pass24').value,
+        ssid5: document.getElementById('ssid5').value,
+        pass5: document.getElementById('pass5').value,
+        ssidGuest: document.getElementById('ssidGuest').value,
+        passGuest: document.getElementById('passGuest').value,
+        enableGuest: document.getElementById('enableGuest').checked
+      };
+      localStorage.setItem('airtel_wifi', JSON.stringify(data));
+      alert('Wi-Fi settings applied successfully! Changes will take effect in a few seconds.');
+    }
+
+    function logout() {
+      localStorage.removeItem('airtel_auth');
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>
