@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Airtel Zero Tech WiFi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    body { background: #0f0f12; }
+    .sidebar { background: #16161a; }
+    .card { background: #1e1e24; border: 1px solid #2a2a32; }
+    .airtel-red { color: #e4002b; }
+    .bg-airtel { background-color: #e4002b; }
+    .nav-active { background: rgba(228,0,43,0.15); border-left: 3px solid #e4002b; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .status-online { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+  </style>
+</head>
+<body class="text-gray-100 min-h-screen flex">
+  <!-- Sidebar -->
+  <aside class="sidebar w-64 min-h-screen fixed left-0 top-0 hidden md:flex flex-col border-r border-gray-800">
+    <div class="p-5 border-b border-gray-800">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-airtel flex items-center justify-center">
+          <i class="fas fa-wifi text-white"></i>
+        </div>
+        <div>
+          <div class="font-bold text-sm">Airtel Zero Tech</div>
+          <div class="text-xs text-gray-500">CPE Admin</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="flex-1 p-3 space-y-1 text-sm">
+      <a href="dashboard.html" class="nav-active flex items-center gap-3 px-3 py-2.5 rounded-lg text-white">
+        <i class="fas fa-th-large w-5"></i> Dashboard
+      </a>
+      <a href="wifi.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60 hover:text-white transition">
+        <i class="fas fa-wifi w-5"></i> Wi-Fi Settings
+      </a>
+      <a href="devices.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60 hover:text-white transition">
+        <i class="fas fa-laptop w-5"></i> Connected Devices
+      </a>
+      <a href="internet.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60 hover:text-white transition">
+        <i class="fas fa-globe w-5"></i> Internet Status
+      </a>
+      <a href="security.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60 hover:text-white transition">
+        <i class="fas fa-shield-alt w-5"></i> Security
+      </a>
+      <a href="certificate.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60 hover:text-white transition">
+        <i class="fas fa-certificate w-5"></i> Certificates
+      </a>
+      <a href="system.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-800/60 hover:text-white transition">
+        <i class="fas fa-cog w-5"></i> System
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-gray-800">
+      <button onclick="logout()" class="w-full flex items-center gap-2 text-sm text-gray-400 hover:text-red-400 transition">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 md:ml-64 min-h-screen">
+    <!-- Top bar -->
+    <header class="sticky top-0 z-10 bg-[#0f0f12]/95 backdrop-blur border-b border-gray-800 px-4 md:px-8 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <button class="md:hidden text-gray-400" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')">
+          <i class="fas fa-bars text-xl"></i>
+        </button>
+        <h1 class="text-lg font-semibold">Dashboard</h1>
+      </div>
+      <div class="flex items-center gap-4 text-sm">
+        <div class="hidden sm:flex items-center gap-2 text-gray-400">
+          <span class="status-dot status-online"></span>
+          Online
+        </div>
+        <div class="text-gray-500">Airtel-CPE-0001</div>
+      </div>
+    </header>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-[#16161a] border-b border-gray-800 p-3 space-y-1">
+      <a href="dashboard.html" class="block px-3 py-2 rounded bg-red-900/20 text-white">Dashboard</a>
+      <a href="wifi.html" class="block px-3 py-2 rounded text-gray-400">Wi-Fi Settings</a>
+      <a href="devices.html" class="block px-3 py-2 rounded text-gray-400">Connected Devices</a>
+      <a href="internet.html" class="block px-3 py-2 rounded text-gray-400">Internet Status</a>
+      <a href="security.html" class="block px-3 py-2 rounded text-gray-400">Security</a>
+      <a href="certificate.html" class="block px-3 py-2 rounded text-gray-400">Certificates</a>
+      <a href="system.html" class="block px-3 py-2 rounded text-gray-400">System</a>
+    </div>
+
+    <div class="p-4 md:p-8 space-y-6">
+      <!-- Status Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs text-gray-500 uppercase tracking-wider">Internet</span>
+            <i class="fas fa-globe text-green-500"></i>
+          </div>
+          <div class="text-2xl font-bold text-green-400">Connected</div>
+          <div class="text-xs text-gray-500 mt-1">Fiber / 5G Ready</div>
+        </div>
+
+        <div class="card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs text-gray-500 uppercase tracking-wider">Wi-Fi</span>
+            <i class="fas fa-wifi text-blue-400"></i>
+          </div>
+          <div class="text-2xl font-bold" id="wifiStatus">On</div>
+          <div class="text-xs text-gray-500 mt-1">2.4 + 5 GHz Active</div>
+        </div>
+
+        <div class="card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs text-gray-500 uppercase tracking-wider">Devices</span>
+            <i class="fas fa-laptop text-purple-400"></i>
+          </div>
+          <div class="text-2xl font-bold" id="deviceCount">7</div>
+          <div class="text-xs text-gray-500 mt-1">Currently connected</div>
+        </div>
+
+        <div class="card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs text-gray-500 uppercase tracking-wider">Uptime</span>
+            <i class="fas fa-clock text-amber-400"></i>
+          </div>
+          <div class="text-2xl font-bold" id="uptime">12d 4h</div>
+          <div class="text-xs text-gray-500 mt-1">Since last reboot</div>
+        </div>
+      </div>
+
+      <!-- Quick Info + Network Map style -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 card rounded-2xl p-6">
+          <h3 class="font-semibold mb-4 flex items-center gap-2">
+            <i class="fas fa-network-wired text-gray-400"></i> Network Overview
+          </h3>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between py-3 border-b border-gray-800">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-red-900/30 flex items-center justify-center">
+                  <i class="fas fa-server text-red-400"></i>
+                </div>
+                <div>
+                  <div class="font-medium">Airtel-CPE-0001</div>
+                  <div class="text-xs text-gray-500">Gateway · 192.168.1.1</div>
+                </div>
+              </div>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-green-900/40 text-green-400">Online</span>
+            </div>
+
+            <div class="flex items-center justify-between py-3 border-b border-gray-800">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-900/30 flex items-center justify-center">
+                  <i class="fas fa-wifi text-blue-400"></i>
+                </div>
+                <div>
+                  <div class="font-medium" id="ssid24">Airtel_Zero_2.4G</div>
+                  <div class="text-xs text-gray-500">2.4 GHz · Channel 6</div>
+                </div>
+              </div>
+              <span class="text-xs text-gray-400">4 devices</span>
+            </div>
+
+            <div class="flex items-center justify-between py-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-900/30 flex items-center justify-center">
+                  <i class="fas fa-broadcast-tower text-indigo-400"></i>
+                </div>
+                <div>
+                  <div class="font-medium" id="ssid5">Airtel_Zero_5G</div>
+                  <div class="text-xs text-gray-500">5 GHz · Channel 36 · Wi-Fi 6</div>
+                </div>
+              </div>
+              <span class="text-xs text-gray-400">3 devices</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl p-6">
+          <h3 class="font-semibold mb-4">Quick Actions</h3>
+          <div class="space-y-3">
+            <a href="wifi.html" class="flex items-center gap-3 p-3 rounded-xl bg-gray-800/50 hover:bg-gray-800 transition">
+              <i class="fas fa-key text-amber-400"></i>
+              <span class="text-sm">Change Wi-Fi Password</span>
+            </a>
+            <a href="devices.html" class="flex items-center gap-3 p-3 rounded-xl bg-gray-800/50 hover:bg-gray-800 transition">
+              <i class="fas fa-users text-blue-400"></i>
+              <span class="text-sm">Manage Devices</span>
+            </a>
+            <a href="certificate.html" class="flex items-center gap-3 p-3 rounded-xl bg-gray-800/50 hover:bg-gray-800 transition">
+              <i class="fas fa-certificate text-green-400"></i>
+              <span class="text-sm">View Certificates</span>
+            </a>
+            <button onclick="reboot()" class="w-full flex items-center gap-3 p-3 rounded-xl bg-gray-800/50 hover:bg-red-900/30 transition text-left">
+              <i class="fas fa-sync-alt text-red-400"></i>
+              <span class="text-sm">Reboot Router</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- System Info strip -->
+      <div class="card rounded-2xl p-5 flex flex-wrap gap-6 text-sm">
+        <div>
+          <div class="text-xs text-gray-500">Model</div>
+          <div class="font-medium">Airtel Zero Tech CPE</div>
+        </div>
+        <div>
+          <div class="text-xs text-gray-500">Serial</div>
+          <div class="font-medium font-mono text-xs">41:00:00:02:18:D7:E5:B4...</div>
+        </div>
+        <div>
+          <div class="text-xs text-gray-500">Firmware</div>
+          <div class="font-medium">V1.2.4-Airtel (Apr 2024)</div>
+        </div>
+        <div>
+          <div class="text-xs text-gray-500">IP Address</div>
+          <div class="font-medium">192.168.1.1</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Auth check
+    if (localStorage.getItem('airtel_auth') !== 'true') {
+      window.location.href = 'index.html';
+    }
+
+    // Load saved SSIDs
+    const settings = JSON.parse(localStorage.getItem('airtel_wifi') || '{}');
+    if (settings.ssid24) document.getElementById('ssid24').textContent = settings.ssid24;
+    if (settings.ssid5) document.getElementById('ssid5').textContent = settings.ssid5;
+
+    function logout() {
+      localStorage.removeItem('airtel_auth');
+      window.location.href = 'index.html';
+    }
+
+    function reboot() {
+      if (confirm('Reboot the router now? All devices will disconnect temporarily.')) {
+        alert('Router is rebooting... This is a simulation. In real hardware it would take ~60-90 seconds.');
+      }
+    }
+
+    // Fake uptime ticker
+    let minutes = 12 * 24 * 60 + 4 * 60;
+    setInterval(() => {
+      minutes++;
+      const d = Math.floor(minutes / 1440);
+      const h = Math.floor((minutes % 1440) / 60);
+      document.getElementById('uptime').textContent = d + 'd ' + h + 'h';
+    }, 60000);
+  </script>
+</body>
+</html>
